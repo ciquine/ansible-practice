@@ -1,0 +1,6 @@
+- hosts: web1
+  tasks:
+    - debug:
+        var: ansible_facts['memtotal_mb']
+    - debug:
+        var: ansible_facts['distribution']
