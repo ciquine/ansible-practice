@@ -10,35 +10,35 @@
       apt:
         name: nginx
         state: present
+      tags: package
 
     - name: start nginx
       service:
         name: nginx
         state: started
+      tags: package
 
     - name: create dir
       file:
         path: "{{ root_dir }}"
         state: directory
+      tags: config
 
     - name: copy html
       template:
         src: templates/index.html.j2
         dest: "{{ root_dir }}/index.html"
+      tags: config
 
     - name: copy config
       template:
         src: templates/nginx.conf.j2
         dest: /etc/nginx/sites-enabled/default
       notify: Reload nginx config
+      tags: config
 
   handlers:
     - name: Reload nginx config
       service:
         name: nginx
         state: reloaded
-
-    - meta: flush_handlers
-
-    - debug:
-        msg: "done"
