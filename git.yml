@@ -1,0 +1,21 @@
+- hosts: web1,redhat1
+  become: yes
+  vars:
+    show_details: true
+
+  tasks:
+    - debug:
+        var: ansible_facts['distribution']
+      when: show_details == true
+
+    - name: install git debian
+      apt:
+        name: git
+        state: present
+      when: ansible_facts['os_family'] == "Debian"
+
+    - name: install git redhat
+      dnf:
+        name: git
+        state: present
+      when: ansible_facts['os_family'] == "RedHat"
