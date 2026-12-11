@@ -1,0 +1,40 @@
+- hosts: webservers
+  become: yes
+  vars:
+    users:
+      - name: jaime
+        email: jaime.new@mail.ru
+        shell: /bin/bash
+      - name: sansa
+        email: sansa@mail.ru
+        shell: /bin/bash
+      - name: robert
+        email: robert@mail.ru
+        shell: /bin/bash
+      - name: tyrion
+        email: tyrion@mail.ru
+        shell: /bin/bash
+
+  tasks:
+    - name: install git
+      apt:
+        name: git
+        state: present
+        update_cache: yes
+        cache_valid_time: 3600
+
+    - name: add users
+      user:
+        name: "{{ item.name }}"
+        shell: "{{ item.shell }}"
+        create_home: yes
+      loop: "{{ users }}"
+
+    - name: copy gitconfig
+      template:
+        src: templates/gitconfig.j2
+        dest: "/home/{{ item.name }}/.gitconfig"
+        owner: "{{ item.name }}"
+        group: "{{ item.name }}"
+        mode: '0644'
+      loop: "{{ users }}"
