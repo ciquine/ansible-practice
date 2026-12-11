@@ -1,7 +1,11 @@
 - hosts: webservers
   become: yes
+  gather_facts: yes
 
   tasks:
+    - debug:
+        var: ansible_facts['hostname']
+
     - name: install nginx
       apt:
         name: nginx

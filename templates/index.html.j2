@@ -1,2 +1,2 @@
-<h1>{{ app_name }}</h1>
-<p>{{ server_name }}</p>
+<h1>{{ ansible_facts['hostname'] | upper }}</h1>
+<p>Время развёртывания страницы: {{ ansible_facts['date_time']['iso8601'] }}</p>
